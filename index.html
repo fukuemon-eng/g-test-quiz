@@ -25,6 +25,33 @@
         <p>問題を読み込んでいます...</p>
       </div>
 
+      <!-- メニューエリア -->
+      <div id="menu-area" class="hidden">
+        <h2 class="menu-title">学習メニュー</h2>
+        <div class="menu-group">
+          <p class="menu-label">出題数を選択</p>
+          <div class="count-selector">
+            <button class="count-btn" data-count="10">10問</button>
+            <button class="count-btn" data-count="20">20問</button>
+            <button class="count-btn" data-count="30">30問</button>
+          </div>
+        </div>
+        
+        <div class="menu-group">
+          <div class="toggle-container">
+            <span>正解済みの問題を除外する</span>
+            <label class="switch">
+              <input type="checkbox" id="exclude-solved" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <p id="stats-text" class="stats-text"></p>
+        </div>
+
+        <button id="start-btn" class="next-btn">クイズを開始する</button>
+        <button id="reset-prog-btn" class="reset-link">学習記録をリセット</button>
+      </div>
+
       <!-- 問題表示エリア -->
       <div id="question-area" class="hidden">
         <h2 id="question-text" class="question-text"></h2>

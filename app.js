@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const loadingEl = document.getElementById('loading');
+  const menuArea = document.getElementById('menu-area');
   const questionArea = document.getElementById('question-area');
   const explanationArea = document.getElementById('explanation-area');
   const scoreArea = document.getElementById('score-area');
@@ -10,53 +11,106 @@ document.addEventListener('DOMContentLoaded', () => {
   const explanationText = document.getElementById('explanation-text');
   const nextBtn = document.getElementById('next-btn');
   const restartBtn = document.getElementById('restart-btn');
+  const startBtn = document.getElementById('start-btn');
+  const resetProgBtn = document.getElementById('reset-prog-btn');
   
   const progressBar = document.getElementById('progress-bar');
   const scoreText = document.getElementById('score-text');
+  const statsText = document.getElementById('stats-text');
 
+  let allQuestions = [];
   let questions = [];
   let currentQuestionIndex = 0;
   let score = 0;
   let answered = false;
+  let selectedCount = 10;
+
+  // localStorageから正解済みのIDを読み込む
+  function getSolvedIds() {
+    const saved = localStorage.getItem('solvedQuestionIds');
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  // 正解済みIDを保存する
+  function saveSolvedId(id) {
+    const ids = getSolvedIds();
+    if (!ids.includes(id)) {
+      ids.push(id);
+      localStorage.setItem('solvedQuestionIds', JSON.stringify(ids));
+    }
+  }
 
   async function initQuiz() {
     try {
-      // JSONファイルから問題を非同期で読み込む
       const response = await fetch('questions.json');
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      
-      const allQuestions = await response.json();
-      
-      // ランダムに並び替えて、上位10問を抽出
-      questions = allQuestions.sort(() => 0.5 - Math.random()).slice(0, 10);
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+      allQuestions = await response.json();
       
       loadingEl.classList.add('hidden');
-      
-      if(questions && questions.length > 0) {
-        showQuestion();
-      } else {
-        questionText.textContent = "問題データが見つかりませんでした。";
-        questionArea.classList.remove('hidden');
-      }
+      showMenu();
     } catch (error) {
       console.error("データの読み込みに失敗しました:", error);
       loadingEl.classList.add('hidden');
-      questionText.textContent = "問題の読み込みに失敗しました。サーバーが立ち上がっているか確認してください。";
+      questionText.textContent = "問題の読み込みに失敗しました。";
       questionArea.classList.remove('hidden');
     }
+  }
+
+  function showMenu() {
+    // 画面切り替え
+    questionArea.classList.add('hidden');
+    explanationArea.classList.add('hidden');
+    scoreArea.classList.add('hidden');
+    menuArea.classList.remove('hidden');
+    
+    // プログレスバーリセット
+    progressBar.style.width = '0%';
+
+    // 統計情報の更新
+    const solvedIds = getSolvedIds();
+    statsText.textContent = `現在の進捗: ${allQuestions.length}問中 ${solvedIds.length}問正解済み`;
+    
+    // 出題数ボタンの初期選択
+    document.querySelectorAll('.count-btn').forEach(btn => {
+      if (parseInt(btn.dataset.count) === selectedCount) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  function startQuiz() {
+    const excludeSolved = document.getElementById('exclude-solved').checked;
+    const solvedIds = getSolvedIds();
+    
+    // フィルタリング
+    let pool = [...allQuestions];
+    if (excludeSolved) {
+      pool = pool.filter(q => !solvedIds.includes(q.id));
+    }
+
+    if (pool.length === 0) {
+      alert("出題可能な問題がありません。学習状況をリセットするか、「除外」設定をオフにしてください。");
+      return;
+    }
+
+    // ランダム化して指定数ピックアップ
+    questions = pool.sort(() => 0.5 - Math.random()).slice(0, selectedCount);
+    
+    currentQuestionIndex = 0;
+    score = 0;
+    menuArea.classList.add('hidden');
+    showQuestion();
   }
 
   function showQuestion() {
     answered = false;
     const currentQuestion = questions[currentQuestionIndex];
     
-    // プログレスバー更新
     const progress = (currentQuestionIndex / questions.length) * 100;
     progressBar.style.width = `${progress}%`;
     
-    // UI初期化
     explanationArea.classList.add('hidden');
     optionsContainer.innerHTML = '';
     
@@ -80,10 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentQuestion = questions[currentQuestionIndex];
     const isCorrect = selectedIndex === currentQuestion.answer;
     
-    // 全ボタン無効化＆正解表示
     const buttons = optionsContainer.querySelectorAll('.option-btn');
     buttons.forEach((btn, idx) => {
-      btn.style.pointerEvents = 'none'; // クリック無効化
+      btn.style.pointerEvents = 'none';
       if (idx === currentQuestion.answer) {
         btn.classList.add('correct');
       } else if (idx === selectedIndex) {
@@ -91,17 +144,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     
-    // スコア加算
-    if (isCorrect) score++;
+    if (isCorrect) {
+      score++;
+      saveSolvedId(currentQuestion.id); // 正解したIDを保存
+    }
     
-    // 結果バッジ設定
     resultBadge.textContent = isCorrect ? '正解！' : '不正解...';
     resultBadge.className = `result-badge ${isCorrect ? 'correct' : 'wrong'}`;
-    
-    // 解説テキスト設定
     explanationText.textContent = currentQuestion.explanation;
     
-    // 次へボタンのテキスト変更
     if (currentQuestionIndex >= questions.length - 1) {
       nextBtn.textContent = '結果を見る';
     } else {
@@ -123,23 +174,30 @@ document.addEventListener('DOMContentLoaded', () => {
   function showScore() {
     questionArea.classList.add('hidden');
     explanationArea.classList.add('hidden');
-    
     progressBar.style.width = '100%';
-    
     scoreText.textContent = `${score}/${questions.length}`;
     scoreArea.classList.remove('hidden');
   }
 
-  function restartQuiz() {
-    currentQuestionIndex = 0;
-    score = 0;
-    scoreArea.classList.add('hidden');
-    showQuestion();
-  }
-
+  // イベントリスナーの登録
   nextBtn.addEventListener('click', nextQuestion);
-  restartBtn.addEventListener('click', restartQuiz);
+  restartBtn.addEventListener('click', showMenu);
+  startBtn.addEventListener('click', startQuiz);
+  
+  resetProgBtn.addEventListener('click', () => {
+    if (confirm("これまでの学習記録（正解した問題の記録）をすべて消去しますか？")) {
+      localStorage.removeItem('solvedQuestionIds');
+      showMenu();
+    }
+  });
 
-  // 初期化開始
+  // 出題数選択ボタンのイベント
+  document.querySelectorAll('.count-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedCount = parseInt(btn.dataset.count);
+      showMenu();
+    });
+  });
+
   initQuiz();
 });
