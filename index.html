@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G-Test Quiz Application</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>G-Test Mastery</h1>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </header>
+
+    <main class="quiz-container" id="quiz-container">
+      <!-- 読み込み中UI -->
+      <div id="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>問題を読み込んでいます...</p>
+      </div>
+
+      <!-- 問題表示エリア -->
+      <div id="question-area" class="hidden">
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-container" class="options-container"></div>
+      </div>
+
+      <!-- 結果・解説エリア -->
+      <div id="explanation-area" class="hidden explanation-area">
+        <div id="result-badge" class="result-badge"></div>
+        <h3>解説</h3>
+        <p id="explanation-text" class="explanation-text"></p>
+        <button id="next-btn" class="next-btn">次の問題へ</button>
+      </div>
+
+      <!-- 最終スコアエリア -->
+      <div id="score-area" class="hidden score-area">
+        <h2>お疲れ様でした！</h2>
+        <div class="score-circle">
+          <span id="score-text"></span>
+        </div>
+        <button id="restart-btn" class="next-btn">もう一度挑戦する</button>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
