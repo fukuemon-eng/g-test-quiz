@@ -28,7 +28,7 @@ body {
   align-items: center;
   min-height: 100vh;
   margin: 0;
-  padding: 20px;
+  padding: 10px; /* 余白を縮小 */
   overflow-x: hidden;
 }
 
@@ -73,7 +73,7 @@ body::after {
 }
 
 .header {
-  padding: 28px;
+  padding: 16px; /* 28px -> 16px */
   background: rgba(0,0,0,0.2);
   text-align: center;
   position: relative;
@@ -81,11 +81,12 @@ body::after {
 }
 
 .header h1 {
-  font-size: 1.75rem;
+  font-size: 1.4rem; /* 1.75rem -> 1.4rem */
   font-weight: 800;
   letter-spacing: 2px;
   background: linear-gradient(to right, #60a5fa, #34d399);
   -webkit-background-clip: text;
+  background-clip: text; /* 追加 */
   -webkit-text-fill-color: transparent;
   text-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
@@ -108,8 +109,8 @@ body::after {
 }
 
 .quiz-container {
-  padding: 40px 32px;
-  min-height: 450px;
+  padding: 20px; /* 40px 32px -> 20px */
+  min-height: 400px; /* 450px -> 400px */
   display: flex;
   flex-direction: column;
 }
@@ -119,17 +120,17 @@ body::after {
 }
 
 .question-text {
-  font-size: 1.25rem;
+  font-size: 1.1rem; /* 1.25rem -> 1.1rem */
   font-weight: 600;
-  line-height: 1.7;
-  margin-bottom: 32px;
+  line-height: 1.5; /* 1.7 -> 1.5 */
+  margin-bottom: 16px; /* 32px -> 16px */
   animation: fadeIn 0.5s ease;
 }
 
 .options-container {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px; /* 16px -> 8px */
 }
 
 .option-btn {
@@ -137,9 +138,9 @@ body::after {
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 1.05rem;
-  padding: 18px 24px;
-  border-radius: 14px;
+  font-size: 0.95rem; /* 1.05rem -> 0.95rem */
+  padding: 12px 20px; /* 18px 24px -> 12px 20px */
+  border-radius: 12px; /* 14px -> 12px */
   text-align: left;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -183,8 +184,8 @@ body::after {
 }
 
 .explanation-area {
-  margin-top: 32px;
-  padding-top: 32px;
+  margin-top: 16px; /* 32px -> 16px */
+  padding-top: 16px; /* 32px -> 16px */
   border-top: 1px solid var(--glass-border);
   animation: slideUp 0.5s ease;
 }
@@ -193,11 +194,11 @@ body::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 16px;
-  border-radius: 12px;
+  padding: 6px 12px; /* 8px 16px -> 6px 12px */
+  border-radius: 10px;
   font-weight: 800;
-  font-size: 1rem;
-  margin-bottom: 20px;
+  font-size: 0.9rem; /* 1rem -> 0.9rem */
+  margin-bottom: 12px; /* 20px -> 12px */
   letter-spacing: 1px;
 }
 
@@ -222,21 +223,21 @@ body::after {
 }
 
 .explanation-text {
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: 0.9rem; /* 1rem -> 0.9rem */
+  line-height: 1.6; /* 1.8 -> 1.6 */
   color: var(--text-secondary);
-  margin-bottom: 32px;
+  margin-bottom: 20px; /* 32px -> 20px */
 }
 
 .next-btn {
   width: 100%;
-  padding: 18px;
+  padding: 14px; /* 18px -> 14px */
   background: var(--primary-color);
   background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
   color: white;
   border: none;
-  border-radius: 14px;
-  font-size: 1.1rem;
+  border-radius: 12px;
+  font-size: 1rem; /* 1.1rem -> 1rem */
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -269,15 +270,15 @@ body::after {
 }
 
 .score-circle {
-  width: 180px;
-  height: 180px;
+  width: 140px; /* 180px -> 140px */
+  height: 140px; /* 180px -> 140px */
   border-radius: 50%;
   border: 4px solid transparent;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 40px 0;
-  font-size: 3.5rem;
+  margin: 24px 0; /* 40px -> 24px */
+  font-size: 2.5rem; /* 3.5rem -> 2.5rem */
   font-weight: 900;
   color: white;
   position: relative;
@@ -306,25 +307,25 @@ body::after {
 
 /* メニュー画面用スタイル */
 .menu-title {
-  font-size: 1.5rem;
+  font-size: 1.25rem; /* 1.5rem -> 1.25rem */
   font-weight: 800;
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 20px; /* 32px -> 20px */
   color: var(--text-primary);
 }
 
 .menu-group {
-  margin-bottom: 28px;
+  margin-bottom: 16px; /* 28px -> 16px */
   background: rgba(255, 255, 255, 0.03);
-  padding: 20px;
+  padding: 16px; /* 20px -> 16px */
   border-radius: 16px;
   border: 1px solid var(--glass-border);
 }
 
 .menu-label {
-  font-size: 0.9rem;
+  font-size: 0.8rem; /* 0.9rem -> 0.8rem */
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -332,17 +333,18 @@ body::after {
 .count-selector {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .count-btn {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--glass-border);
   color: var(--text-primary);
-  padding: 12px;
-  border-radius: 12px;
+  padding: 10px; /* 12px -> 10px */
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
+  font-size: 0.9rem;
   transition: all 0.2s;
 }
 
